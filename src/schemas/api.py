@@ -624,6 +624,11 @@ class Conclusion(BaseModel):
             "during dreaming)."
         ),
     )
+    source_ids: list[str] | None = Field(
+        default=None,
+        serialization_alias="premises",
+        description="Source conclusion IDs used to derive this conclusion",
+    )
     created_at: datetime.datetime
 
     model_config = ConfigDict(  # pyright: ignore
